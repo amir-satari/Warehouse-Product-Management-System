@@ -35,9 +35,8 @@ public class ProductServiceImpl implements GenericService<Product,Integer> {
             productRepo.save(product);
             return Optional.of(product);
         }catch (InvalidDataException | DatabaseOperationException e){
-            System.out.println("Product It did not add correctly ");
+            throw new BusinessException("add failed");
         }
-        return Optional.empty();
     }
 
     @Override
